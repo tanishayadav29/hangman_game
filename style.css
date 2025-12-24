@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  color: #e5e7eb;
+}
+
+/* CONFETTI */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* BACKGROUND */
+.bg-animation {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #1f2933, transparent 40%),
+    radial-gradient(circle at 80% 80%, #0f766e, transparent 40%),
+    linear-gradient(135deg, #020617, #0f172a, #020617);
+  animation: bgMove 18s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* LAYOUT */
+.game-container {
+  display: flex;
+  height: 100vh;
+  padding: 30px;
+  gap: 30px;
+}
+
+.hangman-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-area {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* TITLE */
+.title {
+  font-size: 3.2rem;
+  text-align: center;
+  letter-spacing: 6px;
+  text-shadow: 0 0 25px rgba(45,212,191,0.35);
+}
+
+/* TEXT */
+.hint { text-align:center; color:#99f6e4; }
+.word { text-align:center; font-size:2.2rem; letter-spacing:14px; }
+
+/* LIVES */
+.lives {
+  text-align:center;
+  font-size:2.1rem;
+  color:#f87171;
+}
+
+/* USED */
+.used { text-align:center; color:#fca5a5; }
+
+/* KEYBOARD */
+.keyboard {
+  display:grid;
+  grid-template-columns: repeat(7,1fr);
+  gap:12px;
+}
+
+.keyboard button {
+  padding:12px;
+  background:#020617;
+  border:2px solid #14b8a6;
+  color:#99f6e4;
+  border-radius:10px;
+  font-weight:600;
+}
+
+.keyboard button:disabled {
+  background:#374151;
+  border-color:#374151;
+  color:#9ca3af;
+}
+
+/* RESULT */
+.result {
+  text-align:center;
+  margin-top:15px;
+}
+
+.result h2 {
+  font-size:3rem;
+  animation:pop .8s ease forwards;
+}
+
+@keyframes pop {
+  0%{transform:scale(.6);opacity:0}
+  80%{transform:scale(1.1)}
+  100%{transform:scale(1);opacity:1}
+}
+
+.result button {
+  margin-top:10px;
+  padding:12px 25px;
+  background:#facc15;
+  border:none;
+  border-radius:10px;
+}
+
+/* MOBILE POLISH */
+@media(max-width:900px){
+  .game-container{flex-direction:column;}
+  .keyboard{grid-template-columns:repeat(6,1fr);}
+  .title{font-size:2.5rem;}
+}

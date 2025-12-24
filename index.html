@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hangman Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+<div class="bg-animation"></div>
+
+<div class="game-container">
+
+  <div class="hangman-area">
+    <canvas id="hangman" width="320" height="380"></canvas>
+  </div>
+
+  <div class="game-area">
+    <h1 class="title">HANGMAN GAME</h1>
+
+    <p class="hint">Hint: <span id="hintText"></span></p>
+
+    <div class="lives" id="lives"></div>
+
+    <div class="word" id="wordDisplay"></div>
+
+    <div class="used">
+      Used Letters:
+      <span id="usedLetters">—</span>
+    </div>
+
+    <div class="keyboard" id="keyboard"></div>
+
+    <div class="result hidden" id="resultBox">
+      <h2 id="resultText"></h2>
+      <p id="answerText"></p>
+      <button onclick="restartGame()">Try Again</button>
+    </div>
+  </div>
+
+</div>
+
+<audio id="correctSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+<audio id="wrongSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
